@@ -1,0 +1,11 @@
+# Overleaf project has its own git remote
+6a191dd9475e18bcff98ac44/
+
+# Secrets
+.env
+.env.local
+**/.env
+
+# Python / data (see kint-probe/.gitignore for detail)
+**/.venv/
+**/__pycache__/

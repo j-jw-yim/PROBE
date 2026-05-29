@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Env / secrets
+.env
+.env.local
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Experiment artifacts (regenerable). Keep dir structure via .gitkeep.
+data/runs/*
+data/results/*
+!data/runs/.gitkeep
+!data/results/.gitkeep
+data/generated/*.jsonl
+
+# Paper outputs (regenerable)
+paper/figures/*.png
+paper/tables/*.csv
+
+# Caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

@@ -1,0 +1,38 @@
+\section{Introduction}
+\label{sec:introduction}
+
+LLM-powered shopping agents are moving from chat demos to production discovery flows.
+Unlike classical search, an agent may simultaneously consume unstructured PDP copy, machine-readable product schema, catalog APIs exposed as tools (e.g., via the Model Context Protocol), and inferred user taste profiles.
+Brands therefore face a new design problem: \emph{which surfaces actually drive what the agent recommends?}
+
+Prior work studies retrieval quality, tool use, and hallucination in isolation, but rarely holds catalog and shopper intent fixed while \emph{experimentally manipulating} which representation channels are visible.
+Without such control, observational comparisons confound surface exposure with model choice, prompt drift, and missing ground truth for constraints and personalization.
+
+\paragraph{Research question.}
+When an LLM shopping agent recommends products, which product representation surfaces causally influence surfacing, ranking, constraint satisfaction, and personalization?
+
+\paragraph{\probe{} in one sentence.}
+\probe{} is a factorial, reproducible benchmark that exposes the \emph{same} synthetic products and shopper queries under systematically varied surface bundles, then scores agent outputs with deterministic evaluators tied to ground-truth catalog attributes.
+
+\subsection{Contributions}
+This paper makes five contributions:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{A reproducible benchmark for agentic product surfacing.}
+    We release \kintprobe{}, including seeded synthetic catalog generation, query suites, experiment scheduling with interleaved treatments, and analysis scripts (\url{https://github.com/...} \todo{public URL}).
+  \item \textbf{A factorial intervention design across PDP, schema, MCP, and taste-profile surfaces.}
+    Ten pre-registered treatments (\S\ref{sec:design}) vary PDP richness, JSON-LD depth, MCP catalog access, profile scope (brand-local vs.\ cross-brand), and deliberate cross-surface inconsistency.
+  \item \textbf{Evidence on which surfaces causally affect recommendation behavior.}
+    We report treatment-level effects on surfacing, rank, constraint satisfaction, and personalization, with regression models and bootstrap confidence intervals.
+  \item \textbf{A mechanism analysis of surface reliance and conflict resolution.}
+    We attribute cited product attributes to the surfaces that could have supplied them and study behavior under inconsistent price and availability signals.
+  \item \textbf{A practical framework for brands preparing for agentic commerce.}
+    We translate findings into actionable guidance on schema investment, tool-accessible catalogs, and profile strategy---without claiming external validity until validated on live data.
+\end{enumerate}
+
+\subsection{Paper organization}
+\S\ref{sec:related} reviews related work.
+\S\ref{sec:benchmark} describes the \probe{} catalog and surface renderers.
+\S\ref{sec:design} details the factorial design and agents.
+\S\ref{sec:metrics} defines evaluation metrics.
+\S\ref{sec:results} presents main results; \S\ref{sec:mechanisms} analyzes mechanisms.
+\S\ref{sec:implications} discusses brand implications; \S\ref{sec:limitations} and \S\ref{sec:conclusion} conclude.

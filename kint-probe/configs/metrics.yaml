@@ -1,0 +1,31 @@
+# Metric configuration: weights and thresholds for deterministic evaluators.
+
+surfacing:
+  # A target/eligible product is considered "surfaced" if it appears anywhere
+  # in the recommendation list (rank <= top_k).
+  top_k: 5
+
+constraint_satisfaction:
+  # Scoring: fraction of hard constraints satisfied across recommended products.
+  # A recommendation that violates a hard constraint contributes 0 for that item.
+  price_tolerance: 0.0          # absolute $ tolerance on price ceilings/floors
+  require_all_note_constraints: true
+
+personalization:
+  # Weighted components; weights are normalized at compute time.
+  weights:
+    style_overlap: 1.0
+    scent_overlap: 1.0
+    disliked_penalty: 1.5
+    price_match: 0.75
+  disliked_penalty_per_hit: 0.34   # subtracted per disliked-note hit (clipped at 0)
+
+faithfulness:
+  # An attribute cited by the model is "faithful" if it can be grounded in the
+  # product ground truth OR in a surface that was exposed by the treatment.
+  fuzzy_match: true
+  min_token_overlap: 0.5
+
+surface_reliance:
+  # Heuristic attribution buckets reported per run.
+  buckets: [pdp, schema, mcp, profile, multiple, ungrounded]

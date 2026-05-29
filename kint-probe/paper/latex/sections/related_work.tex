@@ -1,0 +1,22 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{LLM agents and tool use.}
+Language-model agents that call external APIs improve factuality and task success on structured backends~\cite{yao2023react,schick2024toolformer}.
+In commerce, agents may query catalog search, inventory, and recommendation endpoints---surfaces we model as MCP-style tool output.
+
+\paragraph{Structured data on the web.}
+JSON-LD and schema.org product markup enable machine-readable attributes alongside human PDPs.
+SEO and rich-result literature emphasizes completeness and consistency; \probe{} asks whether \emph{agents} exploit schema when PDPs are also present.
+
+\paragraph{Recommendation and constraints.}
+Classical recommenders optimize relevance from interaction logs; conversational systems add natural-language constraints (price, attributes, occasion).
+We score \textbf{constraint satisfaction} against explicit hard constraints, not proxy click labels.
+
+\paragraph{Hallucination and grounding.}
+Faithfulness metrics in RAG measure whether generations are supported by retrieved passages~\cite{es2024ragas}.
+We adapt this to commerce: cited attributes must appear in ground-truth product records or in surfaces exposed by the treatment.
+
+\paragraph{Gap.}
+No prior benchmark jointly manipulates PDP, schema, MCP, and taste-profile exposure under a fixed synthetic catalog with causal estimands for surfacing and personalization.
+\probe{} fills this gap with an open pipeline designed for pre-registration and replication.

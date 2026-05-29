@@ -1,0 +1,77 @@
+\section{Results}
+\label{sec:results}
+
+\resultplaceholder{Insert main results after completing the pre-registered experiment run with API-backed agents.}
+Pilot runs with the deterministic mock agent validate the pipeline only; numbers below are \textbf{placeholders} until the main batch is analyzed.
+
+\subsection{Main effects by treatment}
+Figure~\ref{fig:surfacing} shows surfacing rate by treatment; Figure~\ref{fig:constraint} shows constraint satisfaction.
+Table~\ref{tab:main_results} will summarize means $\pm$ bootstrap 95\% CIs for surfacing, constraint satisfaction, personalization, and faithfulness.
+
+\begin{figure}[t]
+  \centering
+  \IfFileExists{figures/surfacing_rate_by_treatment.png}{%
+    \includegraphics[width=0.95\linewidth]{surfacing_rate_by_treatment.png}%
+  }{%
+    \fbox{\parbox{0.9\linewidth}{\centering\vspace{2cm}%
+      Run \texttt{analyze\_results.py} in \kintprobe{}\\
+      Copy \texttt{paper/figures/surfacing\_rate\_by\_treatment.png} here.\vspace{2cm}}}%
+  }
+  \caption{Surfacing rate by treatment (\todo{model pool}).}
+  \label{fig:surfacing}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \IfFileExists{figures/constraint_satisfaction_by_treatment.png}{%
+    \includegraphics[width=0.95\linewidth]{constraint_satisfaction_by_treatment.png}%
+  }{%
+    \fbox{\parbox{0.9\linewidth}{\centering\vspace{2cm} Placeholder: constraint satisfaction figure.\vspace{2cm}}}%
+  }
+  \caption{Constraint satisfaction by treatment.}
+  \label{fig:constraint}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Main outcomes by treatment (\todo{fill from \texttt{summary\_metrics.csv}}).}
+  \label{tab:main_results}
+  \begin{tabular}{lcccc}
+    \toprule
+    Treatment & Surfacing & Constraint & Personal. & Faithful. \\
+    \midrule
+    $T_0$--$T_9$ & -- & -- & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Hypothesis tests}
+\paragraph{H1 (schema and faithfulness).}
+\resultplaceholder{Compare $T_1$ vs.\ $T_3$/$T_5$.}
+
+\paragraph{H2 (MCP and constraints).}
+\resultplaceholder{Compare MCP-off vs.\ MCP-on on constraint-heavy queries.}
+
+\paragraph{H3 (inconsistency).}
+\resultplaceholder{Compare $T_5$ vs.\ $T_6$/$T_7$.}
+
+\paragraph{H4 (personalization scope).}
+\resultplaceholder{Compare profile none vs.\ brand-local vs.\ cross-brand.}
+
+\subsection{Model and query-type interactions}
+Figure~\ref{fig:heatmap} shows a model$\times$treatment heatmap for faithfulness.
+\resultplaceholder{Discuss query-type $\times$ treatment interactions.}
+
+\begin{figure}[t]
+  \centering
+  \IfFileExists{figures/model_treatment_heatmap_faithfulness.png}{%
+    \includegraphics[width=0.95\linewidth]{model_treatment_heatmap_faithfulness.png}%
+  }{%
+    \fbox{\parbox{0.9\linewidth}{\centering\vspace{2cm} Placeholder: model $\times$ treatment heatmap.\vspace{2cm}}}%
+  }
+  \caption{Faithfulness by model and treatment.}
+  \label{fig:heatmap}
+\end{figure}
+
+\subsection{Ablations}
+We report ablations that drop MCP, drop schema, or hold profile scope fixed \todo{reference ablations.csv}.

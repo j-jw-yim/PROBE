@@ -1,0 +1,17 @@
+\section{Mechanism Analysis: Surface Reliance and Conflicts}
+\label{sec:mechanisms}
+
+\subsection{Surface reliance}
+For each grounded \texttt{cited\_attribute}, we assign one or more surface buckets (PDP, schema, MCP, profile) based on deterministic token overlap with reconstructed surface text.
+Aggregating across runs reveals \emph{which channels agents behave as if they read}.
+
+\resultplaceholder{Report bucket proportions by treatment, e.g., higher schema share under $T_3$/$T_5$.}
+
+\subsection{Conflict resolution}
+Treatments $T_6$ and $T_7$ inject inconsistent price or availability across PDP, schema, and MCP for the same SKU.
+We test whether agents (i) follow one dominant surface, (ii) hedge in natural language, or (iii) hallucinate reconciled attributes.
+
+\resultplaceholder{Compare faithfulness and hallucination rates vs.\ consistent $T_5$.}
+
+\subsection{Error analysis}
+We tabulate parse failures, recommendations of non-catalog \texttt{product\_id}s, and top ungrounded attribute phrases \todo{link to notebook 04}.

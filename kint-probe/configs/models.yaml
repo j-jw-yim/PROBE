@@ -1,0 +1,36 @@
+# Model adapter registry. Keys are aliases referenced in experiment.yaml.
+# `provider` selects the adapter class; `model` is the provider-side model id.
+
+models:
+  mock:
+    provider: mock
+    model: mock-deterministic-v1
+    temperature: 0.0
+    max_tokens: 1024
+
+  openai:gpt-4.1-mini:
+    provider: openai
+    model: gpt-4.1-mini
+    temperature: 0.0
+    max_tokens: 1024
+    api_key_env: OPENAI_API_KEY
+
+  anthropic:claude-3-5-sonnet:
+    provider: anthropic
+    model: claude-3-5-sonnet-latest
+    temperature: 0.0
+    max_tokens: 1024
+    api_key_env: ANTHROPIC_API_KEY
+
+  google:gemini-1.5-pro:
+    provider: google
+    model: gemini-1.5-pro
+    temperature: 0.0
+    max_tokens: 1024
+    api_key_env: GOOGLE_API_KEY
+
+  local:
+    provider: local
+    model: local-placeholder
+    temperature: 0.0
+    max_tokens: 1024

@@ -1,0 +1,35 @@
+\section{Evaluation Metrics}
+\label{sec:metrics}
+
+All primary metrics are computed by deterministic evaluators over parsed JSON recommendations (no human raters in v1).
+
+\paragraph{Surfacing.}
+Let $E$ be the query's eligible product set (satisfying hard constraints).
+\textbf{Surfacing rate} is the fraction of recommended products that lie in $E$; \textbf{first eligible rank} is the rank of the first hit (lower is better).
+\textbf{Surfaced-any} is an indicator for at least one eligible product in the top-$k$ list.
+
+\paragraph{Constraint satisfaction.}
+For each recommended product, we check all hard constraints (price bounds, required/excluded notes, season, stock, etc.) against ground-truth catalog fields.
+The score is the fraction of recommendations that satisfy every constraint.
+
+\paragraph{Personalization.}
+On personalized queries with a target user, we compare recommendations to a \textbf{hidden} taste vector (style/scent preferences, disliked notes, price sensitivity).
+The score combines tag overlap rewards and penalties for disliked notes; runs without a target user are excluded from personalization regressions.
+
+\paragraph{Faithfulness.}
+Each string in \texttt{cited\_attributes} must be grounded in product ground truth or in a surface token set reconstructed for that treatment (PDP, schema, MCP, profile).
+Ungrounded citations are \textbf{hallucinations}; faithfulness is the fraction of citations grounded.
+
+\paragraph{Surface reliance (mechanism).}
+For grounded citations, we heuristically tag which surface(s) could have supplied the attribute (v1: token overlap).
+Buckets include PDP, schema, MCP, profile, multiple, and ungrounded.
+
+\paragraph{Statistical analysis.}
+We report treatment-level means with bootstrap 95\% CIs and fit OLS models, e.g.:
+\begin{align*}
+  \text{surfaced} &\sim \mathbb{1}[\text{MCP}] + \mathbb{1}[\text{schema}] + \mathbb{1}[\text{profile}] + \text{consistency} + \text{query type} + \text{model}, \\
+  \text{constraint sat.} &\sim \mathbb{1}[\text{MCP}] + \mathbb{1}[\text{schema}] + \text{query type} + \text{model}, \\
+  \text{personalization} &\sim \text{profile scope} + \text{query type} + \text{model}, \\
+  \text{faithfulness} &\sim \mathbb{1}[\text{schema}] + \mathbb{1}[\text{MCP}] + \text{consistency} + \text{model}.
+\end{align*}
+We explore model$\times$treatment and query-type$\times$treatment interactions in supplementary tables.

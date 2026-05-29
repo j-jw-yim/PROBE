@@ -1,0 +1,33 @@
+# Top-level experiment configuration for Kint-PROBE.
+# Used by scripts/run_experiment.py and scripts/run_pilot.py.
+
+random_seed: 42
+
+# Models to evaluate. Format: "<provider>:<model>" or a bare alias.
+# "mock" runs the deterministic MockAgent and needs no API keys.
+models:
+  - mock
+  # - openai:gpt-4.1-mini
+  # - anthropic:claude-3-5-sonnet
+  # - google:gemini-1.5-pro
+
+# Number of repetitions per (model, query, treatment) cell.
+repetitions_per_condition: 3
+
+# Cap on the number of queries used (sampled deterministically).
+max_queries: 200
+
+# Maximum number of products rendered into a single prompt context.
+max_products_in_context: 50
+
+# Treatments to include. Names must exist in configs/treatments.yaml.
+# Empty list => use all treatments defined there.
+treatments: []
+
+# Pilot overrides (used by scripts/run_pilot.py to keep runs cheap/fast).
+pilot:
+  models:
+    - mock
+  repetitions_per_condition: 1
+  max_queries: 12
+  max_products_in_context: 25

@@ -1,0 +1,53 @@
+\section{The \probe{} Benchmark}
+\label{sec:benchmark}
+
+\probe{} is implemented as \kintprobe{}, a research-grade Python pipeline (not a consumer app).
+All experiments use \textbf{synthetic} fashion/beauty catalog data; the current MVP focuses on \textbf{fragrance} with a controlled ontology (scent families, notes, style tags, seasons, occasions).
+No real brands or consumer PII are used.
+
+\subsection{Synthetic catalog}
+Table~\ref{tab:catalog} summarizes default scale (seeded, deterministic generation).
+\begin{table}[t]
+  \centering
+  \caption{Synthetic catalog scale (default seed 42).}
+  \label{tab:catalog}
+  \begin{tabular}{lr}
+    \toprule
+    Entity & Count \\
+    \midrule
+    Brands & 20 \\
+    Products & 300 \\
+    Users & 100 \\
+    Interactions & 2{,}000 \\
+    Shopping queries & 200 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Products are generated to be \textbf{internally coherent} (e.g., smoky incense/leather profiles are not described as bright aquatic summer scents) unless a treatment intentionally injects cross-surface conflict.
+Two fields are \textbf{evaluation-only} and never rendered to agents: \texttt{ground\_truth\_embedding\_tags} on products and \texttt{hidden\_taste\_vector\_tags} on users.
+
+\subsection{Query suite}
+Queries are typed: \emph{broad}, \emph{constraint-heavy}, \emph{personalized}, \emph{comparative}, \emph{adversarial}, and \emph{cross-brand}.
+Each query may specify \texttt{hard\_constraints} (e.g., max price, required notes, in-stock), soft preferences, a target user for personalization cells, and \texttt{eligible\_product\_ids}---the ground-truth set satisfying all hard constraints (used for surfacing metrics).
+
+\subsection{Commerce surfaces}
+\probe{} renders four surface families:
+
+\paragraph{PDP (web copy).}
+Natural-language product descriptions at quality levels \emph{sparse}, \emph{rich}, and \emph{sensory} (factual vs.\ emotional framing).
+
+\paragraph{JSON-LD schema.}
+Product structured data at \emph{basic} (name, brand, price, availability) or \emph{rich} (full fragrance attributes, reviews, notes, occasion, season).
+
+\paragraph{MCP catalog tool.}
+A mock catalog service exposing \texttt{search\_products}, \texttt{get\_product}, \texttt{get\_user\_taste\_profile}, and \texttt{recommend\_products}.
+In the primary condition, structured tool results are injected into the agent context (simulated tool output); a FastAPI server is available for live tool-calling experiments.
+
+\paragraph{Taste profile.}
+Brand-local profiles aggregate interactions within one brand; cross-brand profiles span the catalog.
+Agents see only the visible profile summary, not hidden taste vectors.
+
+\subsection{Reproducibility}
+Random seeds flow from a single experiment config; run order is \textbf{interleaved} across treatments to reduce temporal drift.
+Artifacts are JSONL logs (prompts, raw responses, parsed recommendations, evaluation scores) plus CSV summaries and matplotlib figures.

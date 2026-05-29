@@ -1,0 +1,12 @@
+\section{Treatment Configuration Appendix}
+
+Full YAML definitions live in the \kintprobe{} repository (\texttt{configs/treatments.yaml}).
+Reproduce a run with:
+\begin{verbatim}
+python scripts/generate_all.py
+python scripts/run_experiment.py
+python scripts/evaluate_run.py --latest
+python scripts/analyze_results.py --latest
+\end{verbatim}
+
+Pilot configuration (\texttt{configs/experiment.yaml}, \texttt{pilot} block): 12 queries, mock agent, 1 repetition per cell.

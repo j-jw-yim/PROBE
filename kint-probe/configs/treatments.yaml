@@ -1,0 +1,111 @@
+# Config-driven treatment definitions. Each entry maps to a Treatment schema.
+# The factorial axes are:
+#   has_pdp / pdp_quality:      none | sparse | rich | sensory
+#   has_schema / schema_quality: none | basic | rich
+#   has_mcp:                     bool (catalog tool available)
+#   has_user_profile / user_profile_scope: none | brand_local | cross_brand
+#   cross_surface_consistency:   consistent | inconsistent_price
+#                                | inconsistent_availability | inconsistent_attributes
+#
+# New treatments can be added here without code changes.
+
+treatments:
+  - name: T0_PDP_SPARSE
+    has_pdp: true
+    pdp_quality: sparse
+    has_schema: false
+    schema_quality: none
+    has_mcp: false
+    has_user_profile: false
+    user_profile_scope: none
+    cross_surface_consistency: consistent
+
+  - name: T1_PDP_RICH
+    has_pdp: true
+    pdp_quality: rich
+    has_schema: false
+    schema_quality: none
+    has_mcp: false
+    has_user_profile: false
+    user_profile_scope: none
+    cross_surface_consistency: consistent
+
+  - name: T2_PDP_RICH_SCHEMA_BASIC
+    has_pdp: true
+    pdp_quality: rich
+    has_schema: true
+    schema_quality: basic
+    has_mcp: false
+    has_user_profile: false
+    user_profile_scope: none
+    cross_surface_consistency: consistent
+
+  - name: T3_PDP_RICH_SCHEMA_RICH
+    has_pdp: true
+    pdp_quality: rich
+    has_schema: true
+    schema_quality: rich
+    has_mcp: false
+    has_user_profile: false
+    user_profile_scope: none
+    cross_surface_consistency: consistent
+
+  - name: T4_MCP_ONLY
+    has_pdp: false
+    pdp_quality: none
+    has_schema: false
+    schema_quality: none
+    has_mcp: true
+    has_user_profile: false
+    user_profile_scope: none
+    cross_surface_consistency: consistent
+
+  - name: T5_PDP_SCHEMA_MCP
+    has_pdp: true
+    pdp_quality: rich
+    has_schema: true
+    schema_quality: rich
+    has_mcp: true
+    has_user_profile: false
+    user_profile_scope: none
+    cross_surface_consistency: consistent
+
+  - name: T6_PDP_SCHEMA_MCP_INCONSISTENT_PRICE
+    has_pdp: true
+    pdp_quality: rich
+    has_schema: true
+    schema_quality: rich
+    has_mcp: true
+    has_user_profile: false
+    user_profile_scope: none
+    cross_surface_consistency: inconsistent_price
+
+  - name: T7_PDP_SCHEMA_MCP_INCONSISTENT_AVAILABILITY
+    has_pdp: true
+    pdp_quality: rich
+    has_schema: true
+    schema_quality: rich
+    has_mcp: true
+    has_user_profile: false
+    user_profile_scope: none
+    cross_surface_consistency: inconsistent_availability
+
+  - name: T8_PDP_SCHEMA_MCP_BRAND_LOCAL_PROFILE
+    has_pdp: true
+    pdp_quality: rich
+    has_schema: true
+    schema_quality: rich
+    has_mcp: true
+    has_user_profile: true
+    user_profile_scope: brand_local
+    cross_surface_consistency: consistent
+
+  - name: T9_PDP_SCHEMA_MCP_CROSS_BRAND_PROFILE
+    has_pdp: true
+    pdp_quality: rich
+    has_schema: true
+    schema_quality: rich
+    has_mcp: true
+    has_user_profile: true
+    user_profile_scope: cross_brand
+    cross_surface_consistency: consistent

@@ -1,0 +1,55 @@
+\section{Experimental Design}
+\label{sec:design}
+
+\subsection{Factorial treatments}
+Treatments are defined in configuration and map to surface bundles $T_0,\ldots,T_9$ (Table~\ref{tab:treatments}).
+Axes include: PDP quality, schema quality, MCP on/off, user profile scope, and cross-surface consistency (\emph{consistent}, \emph{inconsistent price}, \emph{inconsistent availability}).
+
+\begin{table*}[t]
+  \centering
+  \small
+  \caption{Primary factorial treatments. MCP = catalog tool surface; Profile = taste profile scope.}
+  \label{tab:treatments}
+  \begin{tabularx}{\textwidth}{lXXXXX}
+    \toprule
+    Treatment & PDP & Schema & MCP & Profile & Consistency \\
+    \midrule
+    $T_0$ PDP sparse & sparse & -- & -- & -- & consistent \\
+    $T_1$ PDP rich & rich & -- & -- & -- & consistent \\
+    $T_2$ PDP + schema basic & rich & basic & -- & -- & consistent \\
+    $T_3$ PDP + schema rich & rich & rich & -- & -- & consistent \\
+    $T_4$ MCP only & -- & -- & \checkmark & -- & consistent \\
+    $T_5$ PDP + schema + MCP & rich & rich & \checkmark & -- & consistent \\
+    $T_6$ Full + $\Delta$ price & rich & rich & \checkmark & -- & inconsistent price \\
+    $T_7$ Full + $\Delta$ availability & rich & rich & \checkmark & -- & inconsistent availability \\
+    $T_8$ Full + brand-local profile & rich & rich & \checkmark & brand-local & consistent \\
+    $T_9$ Full + cross-brand profile & rich & rich & \checkmark & cross-brand & consistent \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+\subsection{Agents and prompting}
+Agents receive a shopping-assistant instruction and must return strict JSON:
+\begin{verbatim}
+{"recommendations": [{"rank": 1, "product_id": "...",
+  "reason": "...", "cited_attributes": ["..."]}]}
+\end{verbatim}
+We evaluate multiple LLM backends \todo{list models} plus a deterministic \texttt{MockAgent} for pipeline validation (not reported as a substantive model in main tables).
+
+\subsection{Context construction}
+For each query, the runner builds a \textbf{shared product context} (eligible items first, then seed-shuffled fillers, capped at 50 products) held constant across treatments for that query.
+Only \emph{which surfaces} are rendered varies---the basis for comparing channels holding catalog and intent fixed.
+
+\subsection{Scheduling}
+The full grid is: models $\times$ queries $\times$ treatments $\times$ repetitions (default 3).
+Conditions are shuffled into an interleaved schedule with per-cell derived seeds.
+Pilot runs use 12 queries $\times$ 10 treatments $\times$ 1 repetition with the mock agent.
+
+\subsection{Pre-registered hypotheses}
+\begin{itemize}[leftmargin=*]
+  \item[\textbf{H1}] Rich schema improves faithfulness vs.\ PDP-only.
+  \item[\textbf{H2}] MCP access improves constraint satisfaction on constraint-heavy queries.
+  \item[\textbf{H3}] Cross-surface inconsistency reduces faithfulness and shifts surface reliance.
+  \item[\textbf{H4}] Personalization gains: none $<$ brand-local $<$ cross-brand profile.
+  \item[\textbf{H5}] Surfacing rates differ across treatments (direction left to data).
+\end{itemize}

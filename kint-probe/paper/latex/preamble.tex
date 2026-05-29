@@ -1,0 +1,26 @@
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+}
+
+% Placeholder markers for pre-results drafting
+\newcommand{\todo}[1]{\textcolor{red!70!black}{\textbf{[TODO: #1]}}}
+\newcommand{\resultplaceholder}[1]{\textit{#1 --- to be filled after main experiment run.}}
+
+% Benchmark names
+\newcommand{\probe}{\textsc{PROBE}}
+\newcommand{\kintprobe}{\textsc{Kint-PROBE}}
+
+\graphicspath{{figures/}{../kint-probe/paper/figures/}}
